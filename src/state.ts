@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react'
 import type { Data, Food, Log, Meal } from './model'
 export type Tab = 'Diary' | 'Library' | 'Progress' | 'Settings'
 export type Page =
-  | { kind: 'goals' | 'reminders' | 'check' | 'calendar' }
+  | { kind: 'goals' | 'reminders' | 'check' | 'calendar' | 'privacy' }
   | { kind: 'search' | 'scan'; meal: Meal }
   | { kind: 'log'; food: Food; meal: Meal; entry?: Log }
   | { kind: 'create'; food?: Food; recipe?: boolean; barcode?: string; meal?: Meal }

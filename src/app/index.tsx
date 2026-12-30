@@ -1,3 +1,4 @@
+import { Privacy } from '../privacy'
 import { useEffect, useState, useRef } from 'react'
 import {
   AppState,
@@ -113,6 +114,8 @@ export default function App() {
     if (!ready) return error ? null : <ActivityIndicator style={{ flex: 1 }} />
     if (!page) return data.onboarded ? <Dashboard tab={tab} /> : <Welcome />
     switch (page.kind) {
+      case 'privacy':
+        return <Privacy />
       case 'goals':
         return <Goals />
       case 'calendar':

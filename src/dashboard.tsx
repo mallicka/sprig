@@ -158,7 +158,12 @@ export function Dashboard({ tab }: { tab: Tab }) {
                   />
                 </Card>
                 <Card>
-                  <ShieldCheck color={green} />
+                  <Menu
+                    title="Privacy policy"
+                    detail="Storage, permissions and online lookup"
+                    icon={ShieldCheck}
+                    run={() => go({ kind: 'privacy' })}
+                  />
                   <T weight="bold" size={19}>
                     Private by design
                   </T>
