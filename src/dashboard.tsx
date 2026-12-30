@@ -163,8 +163,8 @@ export function Dashboard({ tab }: { tab: Tab }) {
                     Private by design
                   </T>
                   <T tone={dim}>
-                    Your diary and photos live on this device. Clearing app or browser data erases
-                    your entries.
+                    Your diary and photos live on this device. Optional online lookups send a
+                    barcode to Open Food Facts. Clearing app or browser data erases your entries.
                   </T>
                 </Card>
                 <T size={13} tone={dim}>

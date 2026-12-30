@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { View } from 'react-native'
+import { Linking, View } from 'react-native'
 import {
   Plus,
   Pencil,
@@ -320,6 +320,27 @@ export function LogPage({ food, entry, meal: initial }: { food: Food; entry?: Lo
           <T tone={dim} size={13}>
             Barcode {food.barcode} · Verify values on the label.
           </T>
+        )}
+        {food.id.startsWith('off-') && food.barcode && (
+          <Tap
+            run={() =>
+              void Linking.openURL('https://world.openfoodfacts.org/product/' + food.barcode).catch(
+                () => {},
+              )
+            }
+          >
+            <T size={13} tone={green}>
+              Open Food Facts contributors · ODbL ↗
+            </T>
+          </Tap>
+        )}
+        {food.barcode && !isSaved && !entry && (
+          <Button
+            title="Save for future scans"
+            icon={Bookmark}
+            light
+            onPress={() => update({ foods: [food, ...data.foods] })}
+          />
         )}
         {food.ingredients && (
           <View className="gap-1">

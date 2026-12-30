@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
-import { View } from 'react-native'
-import { Camera as CameraIcon, Plus, Search, ScanBarcode } from 'lucide-react-native'
+import { useEffect, useRef, useState } from 'react'
+import { Platform, View } from 'react-native'
+import { Camera as CameraIcon, Globe, Plus, Search, ScanBarcode } from 'lucide-react-native'
 import { Camera } from './camera'
 import { type Meal, normalize } from './model'
+import { onlineLookup } from './online'
 import { lookup } from './catalog'
 import { useDiary } from './state'
 import { Frame, Button, Card, Field, T, dim, ErrorLine, green } from './ui'
@@ -14,6 +15,37 @@ export function Scanner({ meal }: { meal: Meal }) {
     [busy, wait] = useState(false),
     [missing, miss] = useState(false)
   const lock = useRef(false)
+  const active = useRef(true)
+  const request = useRef<AbortController | null>(null)
+  useEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+      request.current?.abort()
+    }
+  }, [])
+  async function searchOnline() {
+    if (lock.current) return
+    lock.current = true
+    wait(true)
+    show('')
+    const controller = new AbortController()
+    request.current = controller
+    const timer = setTimeout(() => controller.abort(), 9000)
+    try {
+      const food = await onlineLookup(code, controller.signal, Platform.OS === 'web')
+      if (!active.current) return
+      if (food) go({ kind: 'log', food, meal })
+      else show('No complete nutrition label found online. Add the details from the package.')
+    } catch {
+      if (active.current) show('Online lookup unavailable. Try again or enter the label below.')
+    } finally {
+      clearTimeout(timer)
+      lock.current = false
+      request.current = null
+      if (active.current) wait(false)
+    }
+  }
   async function scan(s: string) {
     if (lock.current) return
     open(false)
@@ -26,6 +58,7 @@ export function Scanner({ meal }: { meal: Meal }) {
     wait(true)
     try {
       const food = await lookup(s, data.foods)
+      if (!active.current) return
       if (food) go({ kind: 'log', food, meal })
       else miss(true)
     } catch {
@@ -87,12 +120,22 @@ export function Scanner({ meal }: { meal: Meal }) {
       <ErrorLine message={error} />
       {missing ? (
         <Card>
-          <T weight="bold">No match for {code}</T>
+          <T weight="bold">No local match for {code}</T>
           <T tone={dim}>
-            Add the nutrition facts on the package. Sprig will remember this code for next time.
+            Online lookup sends this barcode to Open Food Facts. Your diary and photos stay on this
+            device.
           </T>
           <Button
+            title={busy ? 'Searching online…' : 'Look up online'}
+            disabled={busy}
+            icon={Globe}
+            onPress={searchOnline}
+          />
+          <T tone={dim}>Or enter the label to save this barcode for future scans.</T>
+          <Button
             title="Create food"
+            light
+            disabled={busy}
             icon={Plus}
             onPress={() => go({ kind: 'create', meal, barcode: code })}
           />
