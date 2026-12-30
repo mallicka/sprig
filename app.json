@@ -1,18 +1,29 @@
 {
   "expo": {
     "name": "Sprig",
-    "slug": "sprig-diary",
+    "slug": "sprig",
     "scheme": "sprig",
     "version": "1.0.0",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
-    "ios": { "bundleIdentifier": "com.sprigdiary.app", "supportsTablet": true },
+    "ios": {
+      "bundleIdentifier": "com.sprigdiary.app",
+      "supportsTablet": true
+    },
     "android": {
       "package": "com.sprigdiary.app",
       "allowBackup": false,
-      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
     },
-    "web": { "output": "single", "favicon": "./assets/icon.png" },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
     "plugins": [
       "expo-router",
       [
@@ -35,8 +46,23 @@
       "expo-sqlite",
       [
         "expo-splash-screen",
-        { "backgroundColor": "#FCFBF5", "image": "./assets/icon.png", "imageWidth": 122 }
+        {
+          "backgroundColor": "#FCFBF5",
+          "image": "./assets/icon.png",
+          "imageWidth": 122
+        }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "047805e6-0473-475f-a193-fedb89f02374"
+      }
+    },
+    "owner": "mallickas-team"
   }
 }

@@ -9,3 +9,18 @@ android/
 .agents/
 skills-lock.json
 .DS_Store
+
+# Keep local signing material and store credentials out of Git and EAS uploads
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.jks
+*.keystore
+*.cer
+credentials.json
+service-account*.json
+*serviceAccount*.json
+*.session
+*.ipa
