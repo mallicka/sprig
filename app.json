@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Sprig",
+    "slug": "sprig-diary",
+    "scheme": "sprig",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": { "bundleIdentifier": "com.sprigdiary.app", "supportsTablet": true },
+    "android": {
+      "package": "com.sprigdiary.app",
+      "allowBackup": false,
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "web": { "output": "single", "favicon": "./assets/icon.png" },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan food barcodes to find nutrition facts.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose photos for your meals and progress diary.",
+          "microphonePermission": false,
+          "cameraPermission": "Scan food barcodes to find nutrition facts."
+        }
+      ],
+      "expo-notifications",
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        { "backgroundColor": "#FCFBF5", "image": "./assets/icon.png", "imageWidth": 122 }
+      ]
+    ]
+  }
+}

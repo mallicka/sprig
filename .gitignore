@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+dist-*/
+.env*
+*.log
+ios/
+android/
+.agents/
+skills-lock.json
+.DS_Store
